@@ -46,10 +46,10 @@ saved suite content.
 ## Package and test conventions
 
 The [Windows environment](../windows/README.md) documents the package
-lifecycle. The archive name `todo-cli-desktop-win64-phase2.zip` and its inner
-directory are part of the launch steps: the hosted service extracts into a
-desktop directory with the suffix `.zip.out`. This desktop CLI has no server,
-HTTP URL or tunnel.
+lifecycle. The hosted service extracts into a desktop directory with the
+suffix `.zip.out`. CLI uploads can add a timestamp to the archive name. The
+launcher requires one matching package under that directory pattern; missing
+or ambiguous matches fail. This desktop CLI has no server, HTTP URL or tunnel.
 
 Only `test-cases/*.yaml` and `rules/*.txt` are executable contribution files.
 Select all six with the `desktop` label; `phase4` selects only TC-02 through

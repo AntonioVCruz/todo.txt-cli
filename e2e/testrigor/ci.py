@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import urllib.request
+import xml.etree.ElementTree as ET
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -75,7 +76,8 @@ def build():
         raise SystemExit('Built package source does not match checkout.')
     files = sorted((ROOT / 'e2e/testrigor').glob('test-cases/*.yaml'))
     files += sorted((ROOT / 'e2e/testrigor').glob('rules/*.txt'))
-    files += [ROOT / 'e2e/testrigor/ci.py', ROOT / '.github/workflows/e2e-tests.yml']
+    files += [ROOT / 'e2e/testrigor/ci.py', ROOT / 'e2e/testrigor/collect-junit.cjs',
+              ROOT / '.github/workflows/e2e-tests.yml']
     identity = {'source_commit': source, 'package_sha256': digest(PACKAGE),
                 'cli_version': '3.0.0', 'build_info': metadata,
                 'harness_sha256': {p.relative_to(ROOT).as_posix(): digest(p) for p in files}}
@@ -99,7 +101,27 @@ def run():
                '--rules-path', 'e2e/testrigor/rules/*.txt',
                '--branch', os.environ['SOURCE_BRANCH'], '--commit', os.environ['SOURCE_COMMIT'],
                '--junit-report-save-path', str(REPORTS / 'junit.xml')]
-    raise SystemExit(subprocess.run(command, cwd=ROOT).returncode)
+    result = subprocess.run(command, cwd=ROOT, stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, text=True, encoding='utf-8', errors='replace')
+    token = os.environ['TESTRIGOR_API_KEY']
+    output = (result.stdout or '').replace(token, '[REDACTED]')
+    (REPORTS / 'cli.log').write_text(output, encoding='utf-8')
+    print(output.encode('ascii', errors='replace').decode('ascii'))
+    report = REPORTS / 'junit.xml'
+    match = re.search(r'https://app\.testrigor\.com/(?:test-suites|suites)/([A-Za-z0-9_-]+)/runs/([A-Za-z0-9_-]+)', output)
+    if not report.exists():
+        run_id = match.group(2) if match and match.group(1) == suite else '-'
+        subprocess.run(['node', str(ROOT / 'e2e/testrigor/collect-junit.cjs'),
+                        suite, run_id, str(report)], cwd=ROOT)
+    if result.returncode == 0:
+        if not report.exists():
+            raise SystemExit('CLI passed but JUnit report is missing.')
+        xml = ET.parse(report).getroot()
+        expected = len(list((ROOT / 'e2e/testrigor/test-cases').glob('*.yaml')))
+        if (len(xml.findall('.//testcase')) != expected
+                or any(xml.findall('.//' + tag) for tag in ('failure', 'error', 'skipped'))):
+            raise SystemExit('CLI passed but JUnit does not confirm the full suite.')
+    raise SystemExit(result.returncode)
 
 
 if __name__ == '__main__':

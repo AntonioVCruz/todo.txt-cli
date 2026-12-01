@@ -21,12 +21,10 @@ separate approval.
 
 The Windows runner downloads checksum-pinned runtime/build tools and builds
 the checked-out application through the upstream Makefile. It verifies the
-package locally before uploading it with CLI 3.0.0 `--file-path`. The archive
-keeps the `todo-cli-desktop-win64-phase2.zip` name and inner directory because
-the test launch steps use the hosted service's observed `.zip.out` extraction
-convention. No server, tunnel, HTTP port or container is needed. Confirm
-extraction behavior with an approved hosted CI run before claiming this path
-works.
+package locally before uploading it with CLI 3.0.0 `--file-path`. CLI uploads
+can add a timestamp to the archive name. Launch steps resolve one matching
+`Desktop/*.zip.out/todo-cli-desktop-win64/Start-Todo.cmd` and stop on a missing
+startup banner or readiness check. No server, HTTP port or tunnel is needed.
 
 Only `test-cases/*.yaml` and `rules/*.txt` under this directory are supplied.
 The historical `phase4-drafts` directory is excluded. Routine CI omits
@@ -40,7 +38,10 @@ rules. Rule bodies matched.
 
 Source commit, package digest, build metadata and harness hashes are saved in
 `artifacts/desktop-package/ci/identity.json`, alongside synchronous JUnit
-output. The CLI exit status propagates to the job. Unique run/attempt artifact
+output and a redacted CLI log. If the upload path omits report generation, a
+Node helper retrieves JUnit from the run report endpoint after the serialized
+execution. The CLI exit status propagates to the job; a successful CLI result
+also requires a complete passing JUnit report. Unique run/attempt artifact
 names retain these files and local build logs for seven days. Remote desktop
 diagnostic screenshots remain in testRigor; there are no container logs.
 Artifacts contain no token or environment dump.

@@ -3,6 +3,7 @@ import hashlib
 import io
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -48,6 +49,9 @@ def main():
         shutil.copyfile(OUT / "downloads" / name, package / "runtime/usr/bin" / name)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     version = subprocess.check_output(["git", "describe", "--tags", "--always"], cwd=ROOT, text=True).strip().removeprefix("v")
+    origin = subprocess.check_output(["git", "remote", "get-url", "origin"], cwd=ROOT, text=True).strip()
+    match = re.fullmatch(r"https://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+?)(?:\.git)?", origin)
+    repository = match.group(1) if match else "todotxt/todo.txt-cli"
     source = subprocess.check_output(["git", "-c", "core.autocrlf=false", "archive", "--format=zip", "HEAD"], cwd=ROOT)
     with zipfile.ZipFile(io.BytesIO(source)) as archive:
         archive.extractall(package / "app")
@@ -66,7 +70,7 @@ def main():
         "architecture": "Windows x86_64",
         "project_commit": commit,
         "project_version": version,
-        "project_source": f"https://github.com/todotxt/todo.txt-cli/tree/{commit}",
+        "project_source": f"https://github.com/{repository}/tree/{commit}",
         "runtime_url": RUNTIME_URL,
         "runtime_sha256": RUNTIME_SHA256,
         "runtime_change": "Byte-identical copy of usr/bin/sh.exe as usr/bin/bash.exe; original retained.",

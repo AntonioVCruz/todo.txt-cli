@@ -1,0 +1,68 @@
+customSteps: |
+  windows-open-todo
+  windows-reset-todo
+  generate from regex "[a-z]{6}", and save as "fixture"
+  type string with parameters "todo add a${fixture}"
+  press space
+  press shift+=
+  type "w"
+  press space
+  press shift+2
+  type "h"
+  press enter
+  type string with parameters "todo add b${fixture}"
+  press space
+  press shift+=
+  type "w"
+  press space
+  press shift+2
+  type "o"
+  press enter
+  type string with parameters "todo add c${fixture}"
+  press space
+  press shift+=
+  type "p"
+  press space
+  press shift+2
+  type "h"
+  press enter
+  type "clear"
+  press enter
+  type "todo ls"
+  press enter
+  check that page string with parameters "shows all three active task names a${fixture}, b${fixture}, c${fixture}, with their respective tags +w @h, +w @o, +p @h, and the TODO summary reports three of three tasks" using ai
+  type "clear"
+  press enter
+  type "todo ls"
+  press space
+  press shift+=
+  type "w"
+  press enter
+  check that page string with parameters "shows task rows for a${fixture} and b${fixture}, no task row for c${fixture}, and the TODO summary reports two of three tasks" using ai
+  type "clear"
+  press enter
+  type "todo ls"
+  press space
+  press shift+2
+  type "h"
+  press enter
+  check that page string with parameters "shows task rows for a${fixture} and c${fixture}, no task row for b${fixture}, and the TODO summary reports two of three tasks" using ai
+  type "clear"
+  press enter
+  type "todo ls"
+  press space
+  press shift+=
+  type "w"
+  press space
+  press shift+2
+  type "h"
+  press enter
+  check that page string with parameters "shows only the task row a${fixture}, no task rows for b${fixture} or c${fixture}, and the TODO summary reports one of three tasks" using ai
+  type "clear"
+  press enter
+  type "todo ls"
+  press enter
+  check that page string with parameters "shows all three task rows a${fixture}, b${fixture}, c${fixture}, and the TODO summary reports three of three tasks" using ai
+  windows-reset-and-close-todo
+labels: [phase4, desktop, tc-03]
+testCaseUuid: "e34057b0-bb73-4398-813a-31929ab4a617"

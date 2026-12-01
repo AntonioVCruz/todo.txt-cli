@@ -1,4 +1,8 @@
 VERSION-FILE
+/artifacts/desktop-package/
+__pycache__/
+/e2e/testrigor/phase4-drafts/
+/e2e/testrigor/PHASE4-HANDOFF.md
 tests/test-results
 tests/trash\ directory.*
 done.txt

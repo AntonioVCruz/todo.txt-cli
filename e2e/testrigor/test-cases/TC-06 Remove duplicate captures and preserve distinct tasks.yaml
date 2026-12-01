@@ -1,0 +1,38 @@
+customSteps: |
+  windows-open-todo
+  windows-reset-todo
+  generate from regex "[a-z]{6}", and save as "fixture"
+  type string with parameters "todo add dup${fixture}"
+  press enter
+  type string with parameters "todo add keep${fixture}"
+  press enter
+  type string with parameters "todo add dup${fixture}"
+  press enter
+  type "clear"
+  press enter
+  type "todo ls"
+  press enter
+  check that page string with parameters "shows two task rows with identical text dup${fixture} and one task row keep${fixture}, and the TODO summary reports three of three tasks" using ai
+  type "todo deduplicate"
+  press enter
+  type "clear"
+  press enter
+  type "todo ls"
+  press enter
+  check that page string with parameters "shows exactly one task row dup${fixture} and exactly one task row keep${fixture}, and the TODO summary reports two of two tasks" using ai
+  windows-close-todo
+  press win+r
+  type "%USERPROFILE%\Desktop\todo-cli-desktop-win64-phase2.zip.out\todo-cli-desktop-win64\Start-Todo.cmd"
+  press enter
+  check that page "shows the todo.txt CLI terminal and its portable Windows test environment startup banner" using ai
+  type "todo-status"
+  press enter
+  check that page contains "Ready: source-built Windows CLI" using OCR
+  type "clear"
+  press enter
+  type "todo ls"
+  press enter
+  check that page string with parameters "shows exactly one task row dup${fixture} and exactly one task row keep${fixture}, and the TODO summary reports two of two tasks" using ai
+  windows-reset-and-close-todo
+labels: [phase4, desktop, tc-06]
+testCaseUuid: "5d32b2b1-2b32-4ce1-a488-f12554d2d346"

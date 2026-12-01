@@ -26,7 +26,14 @@ customSteps: |
   check that page string with parameters "shows exactly one task with the full text edit${fixture} +w @h revised, still with priority (A), and the TODO summary reports one of one tasks" using ai
   windows-close-todo
   press win+r
-  type "powershell -NoProfile -Command & (Get-Item $env:USERPROFILE\Desktop\*.zip.out\todo-cli-desktop-win64\Start-Todo.cmd).FullName"
+  type "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile"
+  press enter
+  check that page contains "Windows PowerShell" using OCR and stop test if fails
+  type "$ErrorActionPreference='Stop'"
+  press enter
+  type "Get-ChildItem $env:USERPROFILE\Desktop -Name"
+  press enter
+  type "& (Get-Item $env:USERPROFILE\Desktop\*\todo-cli-desktop-win64\Start-Todo.cmd).FullName; exit"
   press enter
   check that page "shows the todo.txt CLI terminal and its portable Windows test environment startup banner" using ai and stop test if fails
   type "todo-status"

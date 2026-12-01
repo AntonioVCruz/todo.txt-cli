@@ -48,8 +48,9 @@ saved suite content.
 The [Windows environment](../windows/README.md) documents the package
 lifecycle. The hosted service extracts into a desktop directory with the
 suffix `.zip.out`. CLI uploads can add a timestamp to the archive name. The
-launcher requires one matching package under that directory pattern; missing
-or ambiguous matches fail. This desktop CLI has no server, HTTP URL or tunnel.
+launcher opens PowerShell and requires one matching package beneath a desktop
+directory; missing or ambiguous matches fail. This desktop CLI has no server,
+HTTP URL or tunnel.
 
 Only `test-cases/*.yaml` and `rules/*.txt` are executable contribution files.
 Select all six with the `desktop` label; `phase4` selects only TC-02 through

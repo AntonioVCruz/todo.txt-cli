@@ -23,8 +23,9 @@ The Windows runner downloads checksum-pinned runtime/build tools and builds
 the checked-out application through the upstream Makefile. It verifies the
 package locally before uploading it with CLI 3.0.0 `--file-path`. CLI uploads
 can add a timestamp to the archive name. Launch steps resolve one matching
-`Desktop/*.zip.out/todo-cli-desktop-win64/Start-Todo.cmd` and stop on a missing
-startup banner or readiness check. No server, HTTP port or tunnel is needed.
+`Desktop/*/todo-cli-desktop-win64/Start-Todo.cmd` from a verified PowerShell
+console and stop on a missing startup banner or readiness check. The Run
+dialog opens only the shell executable. No server, HTTP port or tunnel is needed.
 
 Only `test-cases/*.yaml` and `rules/*.txt` under this directory are supplied.
 The historical `phase4-drafts` directory is excluded. Routine CI omits

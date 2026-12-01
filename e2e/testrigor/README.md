@@ -78,6 +78,12 @@ with automatic retries confirmed at zero. One later authoritative CLI run also
 passed:
 [HsetdtCrSfTXPFYMj](https://app.testrigor.com/test-suites/N9yevCqLmn2jdkAZj/runs/HsetdtCrSfTXPFYMj).
 Its CLI exit code was zero and JUnit reported six tests with no failures,
-errors or skips. These results cover that existing cloud package. Hosted CI
-build/upload verification is a separate check; consult its Actions run and
-identity artifact.
+errors or skips. These results cover that existing cloud package.
+
+The later [hosted workflow verification][hosted-run] built and uploaded commit
+`fd2a1a45a8c187b5a7291bcc71f1eb41fe75d7a4`, then passed all six cases in
+testRigor run `EKLX7JBWZbtMuYshN`. JUnit and the source/package identity
+artifact were downloaded and checked. This is one clean hosted run of the
+updated launcher, separate from the older reliability streak.
+
+[hosted-run]: https://github.com/AntonioVCruz/todo.txt-cli/actions/runs/46769626280

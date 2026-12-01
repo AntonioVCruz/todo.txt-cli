@@ -1,23 +1,23 @@
 # Optional Windows desktop CI
 
-Status: Phase 5 draft. Workflow structure and local checks are verified
-separately from hosted execution. The updated project credential passed the
-CLI's Node HTTPS access check and passed authoritative run `HsetdtCrSfTXPFYMj`
-on 2026-12-01: six cases passed, CLI exit 0 and JUnit with zero
-failures/errors/skips. Final saved case definitions and rule bodies match the
-contributed files. Python urllib's default user agent returned 403 for the
-same HTTPS endpoint; changing only its user agent to `node` returned a
-recognized status. That 403 does not establish CLI authentication failure.
-Hosted CI and the Windows cloud upload path remain unverified.
+Hosted verification passed in [Actions run 46769626280][hosted-run] on
+2026-12-01, at commit `fd2a1a45a8c187b5a7291bcc71f1eb41fe75d7a4`. The Windows
+runner built and verified the checked-out source, uploaded its package and ran
+all six cases successfully. The downloaded JUnit contains six tests with no
+failures, errors or skips; the artifact records source and package identity.
+Saved cases and rule bodies match the contributed definitions. This is one
+clean hosted verification of this revision; the earlier three-run reliability
+streak covered an older package and launcher.
 
-The proposed workflow runs only by manual dispatch on the repository's default
+[hosted-run]: https://github.com/AntonioVCruz/todo.txt-cli/actions/runs/46769626280
+
+The workflow runs only by manual dispatch on the repository's default
 branch. It requires variable `TESTRIGOR_E2E_ENABLED=true`, variable
 `TESTRIGOR_SUITE_ID`, and secret `TESTRIGOR_CI_TOKEN`. Missing configuration
 skips the desktop job successfully. The secret maps to `TESTRIGOR_API_KEY`
 only in the configuration check and CLI run. There are no PR, push or
 scheduled triggers. There is no required branch-protection check; a dispatched
-test failure still fails its job. Enabling or publishing the workflow requires
-separate approval.
+test failure still fails its job.
 
 The Windows runner downloads checksum-pinned runtime/build tools and builds
 the checked-out application through the upstream Makefile. It verifies the
@@ -55,7 +55,7 @@ another. Job timeout is 30 minutes; a timeout or manual cancellation does not
 prove the remote run stopped. Check testRigor before dispatching again.
 Automatic retries were last confirmed at zero for the development suite.
 
-Before activation, resolve these ownership decisions with the maintainers:
+Before enabling an upstream deployment, agree on ownership with maintainers:
 
 - Trigger/check policy: manual default-branch dispatch; no required check.
 - Suite: prefer a dedicated CI suite; coordinate use of the development suite.

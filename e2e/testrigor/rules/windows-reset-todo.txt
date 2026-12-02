@@ -1,0 +1,10 @@
+type "todo-reset"
+press enter
+type "clear"
+press enter
+type "todo ls"
+press enter
+check that page "shows the TODO list summary reporting zero of zero tasks" using ai
+type "todo listfile done.txt"
+press enter
+check that page "shows the DONE list summary reporting zero of zero tasks" using ai

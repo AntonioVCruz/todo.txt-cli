@@ -1,0 +1,34 @@
+customSteps: |
+  windows-open-todo
+  windows-reset-todo
+  type "todo add smoke"
+  press enter
+  check that page "shows confirmation that task number 1 was added" using ai
+  type "clear"
+  press enter
+  type "todo ls"
+  press enter
+  check that page "shows one active task named smoke" using ai
+  type "todo pri 1 A"
+  press enter
+  type "clear"
+  press enter
+  type "todo ls"
+  press enter
+  check that page "shows task smoke with priority A displayed as (A)" using ai
+  type "todo do 1"
+  press enter
+  type "clear"
+  press enter
+  type "todo ls"
+  press enter
+  check that page "shows the todo list summary reporting zero of zero tasks" using ai
+  type "todo listfile done.txt"
+  press enter
+  check that page "shows a completed task named smoke with an x completion marker and a completion date after the displayed task number" using ai
+  check that page "shows the DONE list summary reporting one of one tasks" using ai
+  windows-reset-todo
+  type "exit"
+  press enter
+  check that page does not contain "todo.txt CLI" using OCR
+labels: [smoke, desktop, task-lifecycle]

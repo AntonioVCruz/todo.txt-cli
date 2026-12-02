@@ -1,0 +1,44 @@
+customSteps: |
+  windows-open-todo
+  windows-reset-todo
+  generate from regex "[a-z]{6}", and save as "fixture"
+  type string with parameters "todo add drop${fixture}"
+  press enter
+  type string with parameters "todo add keep${fixture}"
+  press enter
+  type "clear"
+  press enter
+  type "todo ls"
+  press enter
+  check that page string with parameters "shows exactly two active tasks drop${fixture} with task number 1 and keep${fixture} with task number 2, and the TODO summary reports two of two tasks" using ai
+  type "clear"
+  press enter
+  type "todo del 1"
+  press enter
+  check that page string with parameters "shows a pending deletion confirmation for drop${fixture} with a y/n choice" using ai
+  type "n"
+  check that page "shows a cancellation message saying no tasks were deleted and the shell prompt has returned" using ai
+  type "clear"
+  press enter
+  type "todo ls"
+  press enter
+  check that page string with parameters "shows task rows for both drop${fixture} and keep${fixture}, and the TODO summary reports two of two tasks" using ai
+  type "clear"
+  press enter
+  type "todo del 1"
+  press enter
+  check that page string with parameters "shows a pending deletion confirmation for drop${fixture} with a y/n choice" using ai
+  type "y"
+  check that page "shows confirmation that task number 1 was deleted and the shell prompt has returned" using ai
+  type "clear"
+  press enter
+  type "todo ls"
+  press enter
+  check that page string with parameters "shows only the active task keep${fixture}, no task row for drop${fixture}, and the TODO summary reports one of one tasks" using ai
+  type "clear"
+  press enter
+  type "todo listfile done.txt"
+  press enter
+  check that page "shows no completed task rows and the DONE summary reports zero of zero tasks" using ai
+  windows-reset-and-close-todo
+labels: [desktop, tc-05]

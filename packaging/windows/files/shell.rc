@@ -1,0 +1,12 @@
+source "$(dirname -- "${BASH_SOURCE[0]//\\//}")/environment.sh" || exit 1
+cd -- "$TODO_PACKAGE_ROOT" || exit 1
+export PS1='todo> '
+unset PROMPT_COMMAND
+HISTFILE=/dev/null
+printf '\033]0;todo.txt CLI\007'
+printf 'todo.txt CLI - portable Windows test environment\n'
+printf 'Commands: todo add "Buy milk" | todo ls | todo help\n'
+printf 'Test helpers: todo-reset | todo-self-check | clear | exit\n'
+printf 'Environment: todo-status | todo-logs | todo-restart\n'
+printf 'Data: %s/data\n\n' "$TODO_PACKAGE_ROOT"
+clear() { printf '\033[2J\033[H'; }

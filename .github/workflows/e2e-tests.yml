@@ -1,0 +1,68 @@
+name: Windows desktop E2E (opt-in)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Every workflow using this suite must use the same group. Coordinate local runs too.
+concurrency:
+  group: testrigor-${{ vars.TESTRIGOR_SUITE_ID || 'unconfigured' }}
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.config.outputs.enabled }}
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      with:
+        persist-credentials: false
+    - name: Check opt-in configuration
+      id: config
+      env:
+        TESTRIGOR_E2E_ENABLED: ${{ vars.TESTRIGOR_E2E_ENABLED }}
+        TESTRIGOR_SUITE_ID: ${{ vars.TESTRIGOR_SUITE_ID }}
+        TESTRIGOR_API_KEY: ${{ secrets.TESTRIGOR_CI_TOKEN }}
+      run: python3 e2e/testrigor/ci.py gate
+
+  desktop:
+    needs: gate
+    if: needs.gate.outputs.enabled == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      with:
+        fetch-depth: 0
+        persist-credentials: false
+    - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+      with:
+        python-version: '3.13'
+    - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+      with:
+        node-version: '22.15.0'
+    - name: Install pinned CLI
+      run: npm install --global @testrigor/testrigor-cli@3.0.0
+    - name: Build checked-out source and verify package
+      run: python e2e/testrigor/ci.py build
+    - name: Run contributed cases against this build
+      env:
+        TESTRIGOR_API_KEY: ${{ secrets.TESTRIGOR_CI_TOKEN }}
+        TESTRIGOR_SUITE_ID: ${{ vars.TESTRIGOR_SUITE_ID }}
+        SOURCE_BRANCH: ${{ github.ref_name }}
+        SOURCE_COMMIT: ${{ github.sha }}
+      run: python e2e/testrigor/ci.py run
+    - name: Save JUnit, source identity and local build logs
+      if: always()
+      uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+      with:
+        name: desktop-e2e-${{ github.run_id }}-${{ github.run_attempt }}
+        retention-days: 7
+        if-no-files-found: warn
+        path: |
+          artifacts/desktop-package/ci/
+          artifacts/desktop-package/ci-build/build-*/todo-cli-desktop-win64/logs/

@@ -1,6 +1,8 @@
 CLEAN-BUILD
 CLEAN-DIST
 VERSION-FILE
+/artifacts/desktop-package/
+__pycache__/
 tests/test-results
 tests/trash\ directory.*
 done.txt

@@ -1,0 +1,12 @@
+press win+r
+type "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile"
+press enter
+check that page contains "Windows PowerShell" using OCR and stop test if fails
+type "$ErrorActionPreference='Stop'"
+press enter
+type "& (Get-Item $env:USERPROFILE\Desktop\*\todo-cli-desktop-win64\Start-Todo.cmd).FullName; exit"
+press enter
+check that page contains "todo.txt CLI - portable Windows test environment" using OCR and stop test if fails
+type "todo-status"
+press enter
+check that page contains "Ready: source-built Windows CLI" using OCR and stop test if fails

@@ -1,0 +1,3 @@
+# Bash entry points copied from a Windows checkout must retain LF endings.
+e2e/windows/*.sh text eol=lf
+packaging/windows/files/*.sh text eol=lf
